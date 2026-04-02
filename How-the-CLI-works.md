@@ -36,21 +36,29 @@ Want to send a password to someone? Type:
 itylos send "the wifi password is Sunshine2026"
 ```
 
+Quotes `"..."` are required when your secret contains spaces. If it's a single word with no spaces, you can skip them:
+
+```bash
+itylos send MyPassword123
+```
+
 The CLI gives you a secret link. Copy it and send it to your recipient (by email, text message, chat...). The secret lasts 1 hour by default.
 
 ### Choosing the lifetime
 
-Three durations available:
+Three durations available. Add `-d` followed by the duration:
 
 ```bash
-itylos send "secret" -d 1h     # 1 hour (default)
-itylos send "secret" -d 24h    # 24 hours
-itylos send "secret" -d 7j     # 7 days
+itylos send "secret" -d 1h     # lasts 1 hour (default if you don't add -d)
+itylos send "secret" -d 24h    # lasts 24 hours
+itylos send "secret" -d 7j     # lasts 7 days
 ```
+
+If you don't add `-d`, the secret lasts 1 hour.
 
 ### Sending a file
 
-You can send any file up to 8 MB (PDF, photo, document...):
+You can send any file up to 8 MB (PDF, photo, document...). Use `-f` followed by the file name:
 
 ```bash
 itylos send -f document.pdf
@@ -58,17 +66,19 @@ itylos send -f photo.jpg -d 24h
 itylos send "Here is the report" -f report.pdf -d 7j
 ```
 
-The file is encrypted on your machine before being sent. The server only sees noise.
+You can add a text message along with the file (like in the last example). The file is encrypted on your machine before being sent. The server only sees noise.
 
 ### Protecting with a password
 
-If you want extra security, add `-p`. The recipient will need to know the password to read the secret:
+If you want extra security, add `-p` at the end. The recipient will need to know the password to read the secret:
 
 ```bash
 itylos send "safe code: 4521" -p
 ```
 
-The CLI asks you to type and confirm the password. Then, send the link through one channel and the password through another (for example: the link by email, the password by text message).
+The CLI asks you to type the password, then confirm it (you won't see it on screen, that's normal, it's for security).
+
+Tip: send the link through one channel and the password through another. For example: the link by email, the password by text message.
 
 You can combine file + password + duration:
 
@@ -149,18 +159,19 @@ The CLI checks GitHub Releases and automatically installs the new version.
 
 ## Command summary
 
-| What you want to do | Command |
-|---|---|
-| Send a text secret | `itylos send "my secret"` |
-| Send a file | `itylos send -f document.pdf` |
-| Choose duration (24h) | `itylos send "secret" -d 24h` |
-| Add a password | `itylos send "secret" -p` |
-| File + password + 7 days | `itylos send -f doc.pdf -d 7j -p` |
-| Read a secret | `itylos read <link>` |
-| Verify a proof | `itylos verify <proof_id>` |
-| Update | `itylos update` |
-| See help | `itylos --help` |
-| See version | `itylos --version` |
+| What you want to do | Command | Note |
+|---|---|---|
+| Send a text secret | `itylos send "my secret"` | Quotes required if spaces |
+| Send a single word | `itylos send MySecret` | No quotes needed |
+| Send a file | `itylos send -f document.pdf` | |
+| Choose duration (24h) | `itylos send "secret" -d 24h` | 1h, 24h or 7j |
+| Add a password | `itylos send "secret" -p` | CLI asks for the password |
+| File + password + 7 days | `itylos send -f doc.pdf -d 7j -p` | |
+| Read a secret | `itylos read <link>` | Paste the link you received |
+| Verify a proof | `itylos verify <proof_id>` | Paste the Proof ID you received |
+| Update | `itylos update` | |
+| See help | `itylos --help` | |
+| See version | `itylos --version` | |
 
 ## How it works (in simple terms)
 

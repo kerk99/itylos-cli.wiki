@@ -36,21 +36,29 @@ Vous voulez envoyer un mot de passe a quelqu'un ? Tapez :
 itylos send "le mot de passe wifi est Soleil2026"
 ```
 
+Les guillemets `"..."` sont obligatoires quand votre secret contient des espaces. Si c'est un seul mot sans espace, vous pouvez les omettre :
+
+```bash
+itylos send MonMotDePasse123
+```
+
 Le CLI vous donne un lien secret. Copiez ce lien et envoyez-le a votre destinataire (par email, SMS, messagerie...). Le secret dure 1 heure par defaut.
 
 ### Choisir la duree de vie
 
-Trois durees disponibles :
+Trois durees disponibles. Ajoutez `-d` suivi de la duree :
 
 ```bash
-itylos send "secret" -d 1h     # 1 heure (par defaut)
-itylos send "secret" -d 24h    # 24 heures
-itylos send "secret" -d 7j     # 7 jours
+itylos send "secret" -d 1h     # dure 1 heure (par defaut si vous ne mettez rien)
+itylos send "secret" -d 24h    # dure 24 heures
+itylos send "secret" -d 7j     # dure 7 jours
 ```
+
+Si vous ne mettez pas `-d`, le secret dure 1 heure.
 
 ### Envoyer un fichier
 
-Vous pouvez envoyer n'importe quel fichier jusqu'a 8 Mo (PDF, photo, document...) :
+Vous pouvez envoyer n'importe quel fichier jusqu'a 8 Mo (PDF, photo, document...). Utilisez `-f` suivi du nom du fichier :
 
 ```bash
 itylos send -f document.pdf
@@ -58,17 +66,19 @@ itylos send -f photo.jpg -d 24h
 itylos send "Voici le rapport" -f rapport.pdf -d 7j
 ```
 
-Le fichier est chiffre sur votre machine avant d'etre envoye. Le serveur ne voit que du bruit.
+Vous pouvez ajouter un message texte en plus du fichier (comme dans le dernier exemple). Le fichier est chiffre sur votre machine avant d'etre envoye. Le serveur ne voit que du bruit.
 
 ### Proteger avec un mot de passe
 
-Si vous voulez une securite supplementaire, ajoutez `-p`. Le destinataire devra connaitre le mot de passe pour lire le secret :
+Si vous voulez une securite supplementaire, ajoutez `-p` a la fin. Le destinataire devra connaitre le mot de passe pour lire le secret :
 
 ```bash
 itylos send "code coffre : 4521" -p
 ```
 
-Le CLI vous demande de saisir et confirmer le mot de passe. Ensuite, envoyez le lien par un canal et le mot de passe par un autre (par exemple : le lien par email, le mot de passe par SMS).
+Le CLI vous demande de taper le mot de passe, puis de le confirmer (vous ne le verrez pas s'afficher, c'est normal, c'est pour la securite).
+
+Conseil : envoyez le lien par un canal et le mot de passe par un autre. Par exemple : le lien par email, le mot de passe par SMS.
 
 Vous pouvez combiner fichier + mot de passe + duree :
 
@@ -149,18 +159,19 @@ Le CLI verifie GitHub Releases et installe automatiquement la nouvelle version.
 
 ## Resume des commandes
 
-| Ce que vous voulez faire | Commande |
-|---|---|
-| Envoyer un texte secret | `itylos send "mon secret"` |
-| Envoyer un fichier | `itylos send -f document.pdf` |
-| Choisir la duree (24h) | `itylos send "secret" -d 24h` |
-| Ajouter un mot de passe | `itylos send "secret" -p` |
-| Fichier + password + 7 jours | `itylos send -f doc.pdf -d 7j -p` |
-| Lire un secret | `itylos read <lien>` |
-| Verifier une preuve | `itylos verify <proof_id>` |
-| Mettre a jour | `itylos update` |
-| Voir l'aide | `itylos --help` |
-| Voir la version | `itylos --version` |
+| Ce que vous voulez faire | Commande | Note |
+|---|---|---|
+| Envoyer un texte secret | `itylos send "mon secret"` | Guillemets obligatoires si espaces |
+| Envoyer un seul mot | `itylos send MonSecret` | Pas besoin de guillemets |
+| Envoyer un fichier | `itylos send -f document.pdf` | |
+| Choisir la duree (24h) | `itylos send "secret" -d 24h` | 1h, 24h ou 7j |
+| Ajouter un mot de passe | `itylos send "secret" -p` | Le CLI demande le mot de passe |
+| Fichier + password + 7 jours | `itylos send -f doc.pdf -d 7j -p` | |
+| Lire un secret | `itylos read <lien>` | Collez le lien recu |
+| Verifier une preuve | `itylos verify <proof_id>` | Collez le Proof ID recu |
+| Mettre a jour | `itylos update` | |
+| Voir l'aide | `itylos --help` | |
+| Voir la version | `itylos --version` | |
 
 ## Comment ca marche (en simple)
 
